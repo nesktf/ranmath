@@ -327,19 +327,35 @@ RAN_DEF T length(const Vec<3, T>& vec) noexcept {
 
 template<typename T>
 RAN_DEF void normalize_at(Vec<3, T>& vec) noexcept {
-  const T len = ::ran::length(vec);
-  vec.x /= len;
-  vec.y /= len;
-  vec.z /= len;
+  constexpr auto len_threshold = T(1e-8);
+  const T len2 = ::ran::length2(vec);
+  if (len2 > len_threshold) {
+    const auto len = T(1) / ::ran::sqrt(len2);
+    vec.x /= len;
+    vec.y /= len;
+    vec.z /= len;
+  } else {
+    vec.x = T(0);
+    vec.y = T(0);
+    vec.z = T(0);
+  }
 }
 
 template<typename T>
 RAN_DEF Vec<3, T> normalize(const Vec<3, T>& vec) noexcept {
   Vec<3, T> out;
-  const T len = ::ran::length(vec);
-  out.x = vec.x / len;
-  out.y = vec.y / len;
-  out.z = vec.z / len;
+  constexpr auto len_threshold = T(1e-8);
+  const T len2 = ::ran::length2(vec);
+  if (len2 > len_threshold) {
+    const auto len = T(1) / ::ran::sqrt(len2);
+    out.x = vec.x / len;
+    out.y = vec.y / len;
+    out.z = vec.z / len;
+  } else {
+    out.x = T(0);
+    out.y = T(0);
+    out.z = T(0);
+  }
   return out;
 }
 
