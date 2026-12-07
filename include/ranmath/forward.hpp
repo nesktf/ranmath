@@ -111,10 +111,10 @@ using Cmplxf64 = Cmplx<f64>;
 /* Vec2 functions */
 
 template<typename T>
-RAN_DECL Vec<2, T> operator==(const Vec<2, T>& a, const Vec<2, T>& b) noexcept;
+RAN_DECL bool operator==(const Vec<2, T>& a, const Vec<2, T>& b) noexcept;
 
 template<typename T>
-RAN_DECL Vec<2, T> operator!=(const Vec<2, T>& a, const Vec<2, T>& b) noexcept;
+RAN_DECL bool operator!=(const Vec<2, T>& a, const Vec<2, T>& b) noexcept;
 
 template<typename T>
 RAN_DECL Vec<2, T> operator+(const Vec<2, T>& vec) noexcept;

@@ -160,12 +160,12 @@ RAN_DEF Vec<2, T>& Vec<2, T>::operator/=(const Vec<2, U>& other) noexcept {
 }
 
 template<typename T>
-RAN_DEF Vec<2, T> operator==(const Vec<2, T>& a, const Vec<2, T>& b) noexcept {
+RAN_DEF bool operator==(const Vec<2, T>& a, const Vec<2, T>& b) noexcept {
   return (a.x == b.x) && (a.y == b.y);
 }
 
 template<typename T>
-RAN_DEF Vec<2, T> operator!=(const Vec<2, T>& a, const Vec<2, T>& b) noexcept {
+RAN_DEF bool operator!=(const Vec<2, T>& a, const Vec<2, T>& b) noexcept {
   return (a.x != b.x) || (a.y != b.y);
 }
 
